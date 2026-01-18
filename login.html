@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    body {
+        
+      font-family: Arial;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #7f9cf5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    /* DARK MODE */
+.dark {
+  background: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+.dark .card,
+.dark .container {
+  background: #1e1e1e !important;
+  color: #f1f1f1 !important;
+}
+
+.dark button {
+  background: #444 !important;
+  color: white !important;
+}
+
+  </style>
+</head>
+<body>
+<button onclick="toggleTheme()" style="
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+">
+  🌙
+</button>
+
+<div class="box">
+  <h2>🔐 Login</h2>
+  <input id="user" placeholder="Username">
+  <input type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <p style="font-size:12px;color:#666">
+    ℹ️ Demo Mode: Any username & password works
+  </p>
+</div>
+
+<script>
+function login() {
+  localStorage.setItem("loggedIn", "yes");
+  localStorage.setItem("user", user.value || "Guest");
+  location.href = "index.html";
+}
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  // save preference
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+}
+
+// apply saved theme on load
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Hotels</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .info h3 {
+      margin: 5px 0;
+    }
+
+    .info p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #7f9cf5;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #667eea;
+    }
+    /* DARK MODE */
+.dark {
+  background: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+.dark .card,
+.dark .container {
+  background: #1e1e1e !important;
+  color: #f1f1f1 !important;
+}
+
+.dark button {
+  background: #444 !important;
+  color: white !important;
+}
+
+  </style>
+</head>
+
+<body onload="loadHotels()">
+<button onclick="toggleTheme()" style="
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+">
+  🌙
+</button>
+
+<h2>Available Hotels 🏨</h2>
+
+<div class="grid" id="hotelList"></div>
+
+<script>
+  const hotels = [
+    {
+      id: 1,
+      name: "Ocean View 🌊",
+      city: "Goa",
+      price: 3000,
+      rating: 4.5,
+      image: "hotel1.jpg"
+    },
+    {
+      id: 2,
+      name: "Mountain Resort 🏔️",
+      city: "Manali",
+      price: 2500,
+      rating: 4.2,
+      image: "hotel2.jpg"
+    }
+  ];
+
+  function loadHotels() {
+    const list = document.getElementById("hotelList");
+
+    hotels.forEach(h => {
+      list.innerHTML += `
+        <div class="card">
+          <img src="${h.image}">
+          <div class="info">
+            <h3>${h.name}</h3>
+            <p>📍 ${h.city}</p>
+            <p>💰 ₹${h.price} / night</p>
+            <p>⭐ ${h.rating}</p>
+            <button onclick="viewHotel(${h.id})">View</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function viewHotel(id) {
+    localStorage.setItem("hotel", id);
+    location.href = "hotel.html";
+  }
+  function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  // save preference
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+}
+
+// apply saved theme on load
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>

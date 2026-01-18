@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StayFinder</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg,#fdfbfb,#ebedee);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      width: 330px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #7f9cf5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    /* DARK MODE */
+.dark {
+  background: #121212 !important;
+  color: #f1f1f1 !important;
+}
+
+.dark .card,
+.dark .container {
+  background: #1e1e1e !important;
+  color: #f1f1f1 !important;
+}
+
+.dark button {
+  background: #444 !important;
+  color: white !important;
+}
+
+  </style>
+</head>
+<body onload="check()">
+<button onclick="toggleTheme()" style="
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+">
+  🌙
+</button>
+
+<div class="card">
+  <h1>🏨 StayFinder</h1>
+  <p>👋 Welcome, <b id="name"></b></p>
+
+  <input placeholder="📍 Destination city">
+  <input type="date">
+  <input type="date">
+  <input type="number" placeholder="👥 Guests">
+
+  <button onclick="go()">🔍 Search Hotels</button>
+</div>
+
+<script>
+function check() {
+  if (!localStorage.getItem("loggedIn"))
+    location.href="login.html";
+
+  document.getElementById("name").innerText =
+    localStorage.getItem("user");
+}
+function go() {
+  location.href="hotels.html";
+}
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  // save preference
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+}
+
+// apply saved theme on load
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+</script>
+
+</body>
+</html>
